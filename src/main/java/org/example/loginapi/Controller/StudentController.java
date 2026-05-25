@@ -6,12 +6,10 @@ import org.example.loginapi.DTO.LoginResponse;
 import org.example.loginapi.DTO.SignupRequest;
 import org.example.loginapi.Service.StudentService;
 import org.example.loginapi.entity.StudentEntity;
-import org.example.loginapi.entity.UserEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("api/students")
