@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Auth System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 320px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 92%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: black;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #333;
+        }
+
+        .switch {
+            text-align: center;
+            margin-top: 10px;
+            cursor: pointer;
+            color: blue;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIGNUP -->
+    <!-- SIGNUP -->
+<div id="signupForm">
+    <h2>Sign Up</h2>
+
+    <input type="text" id="suName" placeholder="Name">
+    <input type="text" id="suSurname" placeholder="Surname">
+    <input type="email" id="suEmail" placeholder="Email">
+    <input type="password" id="suPassword" placeholder="Password">
+
+    <button onclick="signup()">Sign Up</button>
+
+    <div class="switch" onclick="toggleForms()">
+        Already have an account? Login
+    </div>
+</div>
+
+    <!-- LOGIN -->
+    <div id="loginForm" class="hidden">
+        <h2>Login</h2>
+        <input type="email" id="liEmail" placeholder="Email">
+        <input type="password" id="liPassword" placeholder="Password">
+        <button onclick="login()">Login</button>
+
+        <div class="switch" onclick="toggleForms()">Create account</div>
+    </div>
+
+    <div class="message" id="message"></div>
+
+</div>
+
+<script>
+const BASE_URL = "http://localhost:9100/api/students";
+
+function toggleForms() {
+    document.getElementById("signupForm").classList.toggle("hidden");
+    document.getElementById("loginForm").classList.toggle("hidden");
+    document.getElementById("message").innerText = "";
+}
+
+// SIGNUP
+async function signup() {
+    const data = {
+        name: document.getElementById("suName").value,
+        surname: document.getElementById("suSurname").value,
+        email: document.getElementById("suEmail").value,
+        password: document.getElementById("suPassword").value
+    };
+
+    const res = await fetch(`${BASE_URL}/signup`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+
+    document.getElementById("message").innerText =
+        res.ok ? "Signup successful!" : result;
+}
+// LOGIN
+async function login() {
+    const data = {
+        email: document.getElementById("liEmail").value,
+        password: document.getElementById("liPassword").value
+    };
+
+    const res = await fetch(`${BASE_URL}/login`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    const result = await res.json().catch(() => res.json());
+
+    if (res.ok) {
+        document.getElementById("message").innerText =
+            "Login successful! Welcome " + result.name;
+    } else {
+        document.getElementById("message").innerText =
+            result.message || result;
+    }
+}
+</script>
+
+</body>
+</html>
